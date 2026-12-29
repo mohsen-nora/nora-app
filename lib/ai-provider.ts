@@ -12,6 +12,9 @@ export function getAiProvidersForStreaming(): Provider[] {
   const fallbackBaseUrl = process.env.AI_FALLBACK_BASE_URL
   const fallbackModel = process.env.AI_FALLBACK_MODEL || "gpt-4o-mini"
   if (fallbackKey && fallbackBaseUrl) providers.push({ name: "fallback", apiKey: fallbackKey, baseUrl: fallbackBaseUrl, model: fallbackModel })
+  const groqKey = process.env.GROQ_API_KEY
+  const groqModel = process.env.GROQ_MODEL || "openai/gpt-oss-120b"
+  if (groqKey) providers.push({ name: "groq", apiKey: groqKey, baseUrl: "https://api.groq.com/openai/v1", model: groqModel })
   return providers
 }
 
